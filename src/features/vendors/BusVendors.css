@@ -1,0 +1,13 @@
+/* BusVendors.css */
+
+.vendors-page    { min-height: 100vh; background-color: #f8fafc; }
+.vendors-content { padding: 2rem; }
+
+.vendors-toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.vendors-search-container { width: 35%; }

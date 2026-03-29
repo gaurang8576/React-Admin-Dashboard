@@ -1,0 +1,19 @@
+/* Home.css */
+
+.home-page    { min-height: 100vh; background-color: #f8fafc; }
+.home-content { padding: 2rem; }
+.home-error   { color: #ef4444; margin-bottom: 1rem; }
+.home-loading { font-size: 1rem; color: #475569; }
+
+.logout-btn {
+  padding: 0.5rem 1rem;
+  background-color: #f59e0b;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+.logout-btn:hover { background-color: #d97706; }

@@ -1,0 +1,51 @@
+/* Login.css — page-specific styles only. Shared form/button styles live in styles/shared.css */
+
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #f1f5f9, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 440px;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.login-card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(to right, #fbbf24, #d97706);
+}
+
+.login-header { text-align: center; margin-bottom: 2.5rem; }
+.login-title  { font-family: 'Playfair Display', serif; font-size: 1.875rem; font-weight: 700; color: #0f172a; letter-spacing: -0.025em; margin-bottom: 0.5rem; }
+.login-subtitle { color: #64748b; font-size: 1rem; }
+
+.login-form { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* Password toggle */
+.password-wrapper  { position: relative; }
+.password-input    { padding-right: 3rem; }
+.password-toggle   { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8; background: none; border: none; cursor: pointer; padding: 0; transition: color 0.2s; }
+.password-toggle:hover    { color: #f59e0b; }
+.password-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.login-footer  { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; text-align: center; }
+.register-link { background: transparent; border: none; color: #f59e0b; font-weight: 600; cursor: pointer; font-size: 0.875rem; transition: color 0.2s; padding: 0; }
+.register-link:hover    { color: #d97706; text-decoration: underline; }
+.register-link:disabled { opacity: 0.5; cursor: not-allowed; text-decoration: none; }

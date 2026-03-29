@@ -1,0 +1,13 @@
+/* UserDeleteModal.css */
+.delete-confirm-text {
+  font-size: 0.9375rem;
+  color: #334155;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+.delete-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}

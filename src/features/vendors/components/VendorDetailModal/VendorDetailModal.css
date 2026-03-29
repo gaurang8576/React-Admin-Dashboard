@@ -1,0 +1,12 @@
+/* VendorDetailModal.css */
+
+.vendor-detail-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.vendor-detail-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+.vendor-detail-row .detail-label { font-size: 0.875rem; color: #64748b; }
+.vendor-detail-row .detail-value { font-size: 0.875rem; font-weight: 500; color: #1e293b; }

@@ -1,0 +1,144 @@
+/* shared.css — global utilities used across multiple features */
+
+/* ── Keyframe animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-4px); }
+  75%       { transform: translateX(4px); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Auth messages ── */
+.auth-message {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: slideIn 0.3s ease-out;
+  border: 1px solid transparent;
+}
+.auth-message.success { background-color: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+.auth-message.error   { background-color: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+/* ── Form inputs (shared by Login, Register, and modals) ── */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.input-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-left: 0.25rem;
+}
+.input-field {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 15px;
+  transition: all 0.2s;
+  background-color: #ffffff;
+  color: #0f172a;
+  outline: none;
+  box-sizing: border-box;
+}
+.input-field::placeholder { color: #94a3b8; }
+.input-field:focus        { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(245,158,11,0.1); }
+.input-field:disabled     { background-color: #f8fafc; cursor: not-allowed; opacity: 0.6; }
+.input-field.input-error  { border-color: #ef4444; background-color: #fef2f2; }
+.error-text {
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-left: 0.25rem;
+  animation: shake 0.3s ease;
+}
+
+/* ── Submit button + spinner (Login / Register) ── */
+.submit-btn {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: linear-gradient(to bottom right, #fbbf24, #d97706);
+  color: #ffffff;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+  box-shadow: 0 4px 14px rgba(245,158,11,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+}
+.submit-btn:hover    { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,158,11,0.4); }
+.submit-btn:active   { transform: translateY(0); }
+.submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+.spinner {
+  width: 1rem; height: 1rem;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* ── Footer text (Login / Register) ── */
+.footer-text { color: #64748b; font-size: 0.875rem; }
+
+/* ── Shared button variants (used across features) ── */
+.btn-primary {
+  padding: 0.5rem 1rem;
+  background-color: #3b82f6; color: #fff;
+  border: none; border-radius: 0.5rem;
+  font-size: 0.875rem; cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-primary:hover    { background-color: #2563eb; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  background-color: #d1d5db; color: #1e293b;
+  border: none; border-radius: 0.5rem;
+  font-size: 0.875rem; cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-secondary:hover { background-color: #9ca3af; }
+
+.btn-danger {
+  padding: 0.5rem 1rem;
+  background-color: #ef4444; color: #fff;
+  border: none; border-radius: 0.5rem;
+  font-size: 0.875rem; cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-danger:hover    { background-color: #dc2626; }
+.btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-success {
+  padding: 0.5rem 1rem;
+  background-color: #22c55e; color: #fff;
+  border: none; border-radius: 0.5rem;
+  font-size: 0.875rem; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.2s;
+}
+.btn-success:hover    { background-color: #16a34a; }
+.btn-success:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Status text ── */
+.status-loading { color: #475569; font-size: 0.875rem; }
+.status-error   { color: #ef4444; font-size: 0.875rem; }
