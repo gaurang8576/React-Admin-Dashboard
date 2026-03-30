@@ -5,10 +5,10 @@ import { SCREENSAVER_IMAGES, DISPLAY_DURATION, TRANSITION_DURATION } from '../..
 
 const Screensaver = () => {
   const navigate = useNavigate();
-  const [current, setCurrent]             = useState(0);
-  const [prev, setPrev]                   = useState(null);
+  const [current, setCurrent] = useState(0);
+  const [prev, setPrev] = useState(null);
   const [transitioning, setTransitioning] = useState(false);
-  const timerRef      = useRef(null);
+  const timerRef = useRef(null);
   const transitionRef = useRef(null);
 
   useEffect(() => {
@@ -61,10 +61,10 @@ const Screensaver = () => {
           <button key={i} onClick={() => goTo(i)} aria-label={`Go to image ${i + 1}`} className={styles.dotBtn}>
             {i === current && <span className={styles.dotPing} />}
             <span className={styles.dot} style={{
-              width:      i === current ? '12px' : '8px',
-              height:     i === current ? '12px' : '8px',
+              width: i === current ? '12px' : '8px',
+              height: i === current ? '12px' : '8px',
               background: i === current ? 'white' : 'rgba(255,255,255,0.35)',
-              boxShadow:  i === current ? '0 0 10px rgba(255,255,255,0.7)' : 'none',
+              boxShadow: i === current ? '0 0 10px rgba(255,255,255,0.7)' : 'none',
             }} />
           </button>
         ))}

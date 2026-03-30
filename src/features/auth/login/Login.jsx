@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../../context/AuthContext';
+import { useAuth } from '../../../context/useAuth';
 import { loginUser } from '../../../services/authService';
 import EyeIcon    from '../../../components/ui/icons/EyeIcon';
 import EyeOffIcon from '../../../components/ui/icons/EyeOffIcon';

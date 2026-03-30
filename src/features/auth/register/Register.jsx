@@ -36,8 +36,7 @@ const Register = () => {
     if (!validate()) return;
     setIsLoading(true);
     setAuthMessage({ type: '', text: '' });
-    try {
-      const { ok, data } = await registerUser({
+    const payload = {
         userName: formData.username,
         emailId: formData.email,
         fullName: `${formData.name} ${formData.surname}`,
@@ -47,7 +46,9 @@ const Register = () => {
         createdDate: new Date().toISOString(),
         refreshToken: '',
         refreshTokenExpiryTime: new Date().toISOString(),
-      });
+      }
+    try {
+      const { ok, data } = await registerUser(payload);
       if (ok && data.result === true) {
         setAuthMessage({ type: 'success', text: 'Registration successful! Redirecting to login...' });
         setTimeout(() => navigate('/login'), 1500);

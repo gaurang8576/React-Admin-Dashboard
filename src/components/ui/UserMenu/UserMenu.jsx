@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../../context/AuthContext';
+import { useAuth } from '../../../context/useAuth';
 import './UserMenu.css';
 
 /** Reads the logged-in user's display name from localStorage. */
@@ -20,11 +20,11 @@ const getDisplayName = () => {
  * Renders: "Hi! <Name> ▾"  →  onClick shows dropdown with name + Logout.
  */
 const UserMenu = () => {
-  const { logout }      = useAuth();
-  const navigate        = useNavigate();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const menuRef         = useRef(null);
-  const name            = getDisplayName();
+  const menuRef = useRef(null);
+  const name = getDisplayName();
 
   // Close when user clicks anywhere outside the menu
   useEffect(() => {
