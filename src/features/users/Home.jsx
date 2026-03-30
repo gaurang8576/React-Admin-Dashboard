@@ -14,7 +14,7 @@ import VendorAddModal from '../vendors/components/VendorAddModal/VendorAddModal'
 import useSearch from '../../hooks/useSearch';
 import { getAllUsers, addUser } from '../../services/userService';
 import { getAllVendors, getVendorById, addVendor } from '../../services/vendorService';
-import './Home.css';
+import './Home.css'; 
 
 const getUserName = (u) => (u.fullName || `${u.name || ''} ${u.surname || ''}`).trim();
 const getVendorName = (v) => (v.vendorName || v.name || '').trim();
@@ -160,6 +160,7 @@ const Home = () => {
       </Navbar>
 
       <div className="home-dashboard-layout">
+        <div className="sticky-header">
         {/* --- STICKY TOOLBAR --- */}
         <div className="sticky-toolbar">
           <div className="toolbar-search-container">
@@ -201,6 +202,7 @@ const Home = () => {
           >
             Vendors
           </button>
+        </div>
         </div>
 
         {/* --- CONTENT AREA --- */}

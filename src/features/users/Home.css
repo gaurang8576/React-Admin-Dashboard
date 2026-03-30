@@ -1,19 +1,31 @@
 /* Home.css */
 
-.home-page    { min-height: 100vh; background-color: #f8fafc; display: flex; flex-direction: column; }
-.home-dashboard-layout { display: flex; flex-direction: column; flex-grow: 1; }
+.home-page {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 61px;
+  z-index: 10;
+  background-color: #ffffff;
+}
 
 .sticky-toolbar {
-  position: sticky;
-  top: 64px; /* Adjust this value if your Navbar height is different */
-  z-index: 10;
   background-color: #ffffff;
   padding: 1rem 2rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
 .toolbar-search-container {
@@ -31,8 +43,8 @@
 .tabs-container {
   display: flex;
   gap: 1rem;
-  padding: 1rem 2rem 0;
-  background-color: #f8fafc;
+  padding: 0 2rem;
+  background-color: #ffffff;
   border-bottom: 1px solid #e2e8f0;
 }
 
@@ -63,8 +75,15 @@
   background-color: #f8fafc;
 }
 
-.home-error   { color: #ef4444; margin-bottom: 1rem; }
-.home-loading { font-size: 1rem; color: #475569; }
+.home-error {
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.home-loading {
+  font-size: 1rem;
+  color: #475569;
+}
 
 .logout-btn {
   padding: 0.5rem 1rem;
@@ -77,4 +96,7 @@
   font-weight: 500;
   transition: background-color 0.2s;
 }
-.logout-btn:hover { background-color: #d97706; }
+
+.logout-btn:hover {
+  background-color: #d97706;
+}
