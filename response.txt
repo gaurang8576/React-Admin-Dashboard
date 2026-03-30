@@ -1,0 +1,1 @@
+{"message":"User Found","result":true,"data":{"userId":13501,"userName":"krish_1","emailId":"Krishna@gmail.com","fullName":"krishna  pawar","role":"Customer","createdDate":"2026-03-20T06:23:10.69","password":"Krish@1","projectName":" BusBooking","refreshToken":"","refreshTokenExpiryTime":"2026-03-20T06:23:10.697"}}

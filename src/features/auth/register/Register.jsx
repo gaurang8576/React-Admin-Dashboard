@@ -1,25 +1,18 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { registerUser } from '../../../services/authService';
+import { INITIAL_FORM_DATA, VALIDATION_RULES, NAME_FIELDS, INPUT_FIELDS } from '../../../data/registerConstants';
 import './Register.css';
 
 const Register = () => {
-  const navigate  = useNavigate();
-  const [formData, setFormData]       = useState({ name: '', surname: '', username: '', email: '', password: '' });
-  const [errors, setErrors]           = useState({});
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+  const [errors, setErrors] = useState({});
   const [authMessage, setAuthMessage] = useState({ type: '', text: '' });
-  const [isLoading, setIsLoading]     = useState(false);
-
-  const rules = {
-    name:     (v) => !v.trim() ? 'Name is required' : !/^[A-Za-z]+$/.test(v) ? 'Only letters allowed' : '',
-    surname:  (v) => !v.trim() ? 'Surname is required' : !/^[A-Za-z]+$/.test(v) ? 'Only letters allowed' : '',
-    username: (v) => !v.trim() ? 'Username is required' : !/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).+$/.test(v) ? 'Letter + number + symbol required' : '',
-    email:    (v) => !v.trim() ? 'Email is required' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Enter a valid email' : '',
-    password: (v) => !v ? 'Password is required' : !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/.test(v) ? 'Must contain upper, lower, number & symbol' : '',
-  };
+  const [isLoading, setIsLoading] = useState(false);
 
   const validate = () => {
-    const e = Object.fromEntries(Object.entries(rules).map(([k, fn]) => [k, fn(formData[k])]));
+    const e = Object.fromEntries(Object.entries(VALIDATION_RULES).map(([k, fn]) => [k, fn(formData[k])]));
     setErrors(e);
     return Object.values(e).every(msg => !msg);
   };
@@ -28,7 +21,7 @@ const Register = () => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
     if (authMessage.text) setAuthMessage({ type: '', text: '' });
-    setErrors(prev => ({ ...prev, [name]: rules[name]?.(value) || '' }));
+    setErrors(prev => ({ ...prev, [name]: VALIDATION_RULES[name]?.(value) || '' }));
   };
 
   const handleSubmit = async (e) => {
@@ -37,16 +30,16 @@ const Register = () => {
     setIsLoading(true);
     setAuthMessage({ type: '', text: '' });
     const payload = {
-        userName: formData.username,
-        emailId: formData.email,
-        fullName: `${formData.name} ${formData.surname}`,
-        password: formData.password,
-        role: 'Customer',
-        projectName: '',
-        createdDate: new Date().toISOString(),
-        refreshToken: '',
-        refreshTokenExpiryTime: new Date().toISOString(),
-      }
+      userName: formData.username,
+      emailId: formData.email,
+      fullName: `${formData.name} ${formData.surname}`,
+      password: formData.password,
+      role: 'Customer',
+      projectName: '',
+      createdDate: new Date().toISOString(),
+      refreshToken: '',
+      refreshTokenExpiryTime: new Date().toISOString(),
+    };
     try {
       const { ok, data } = await registerUser(payload);
       if (ok && data.result === true) {
@@ -77,7 +70,7 @@ const Register = () => {
             {authMessage.text && <div className={`auth-message ${authMessage.type}`}>{authMessage.text}</div>}
 
             <div className="form-row">
-              {['name', 'surname'].map(field => (
+              {NAME_FIELDS.map(field => (
                 <div key={field} className="input-group">
                   <label className="input-label">{field.charAt(0).toUpperCase() + field.slice(1)}</label>
                   <input type="text" name={field} value={formData[field]} onChange={handleChange}
@@ -88,11 +81,7 @@ const Register = () => {
               ))}
             </div>
 
-            {[
-              { field: 'username', type: 'text',     label: 'Username',  ph: 'Choose a username' },
-              { field: 'email',    type: 'email',    label: 'Email',     ph: 'Enter your email' },
-              { field: 'password', type: 'password', label: 'Password',  ph: 'Create a password' },
-            ].map(({ field, type, label, ph }) => (
+            {INPUT_FIELDS.map(({ field, type, label, ph }) => (
               <div key={field} className="input-group">
                 <label className="input-label">{label}</label>
                 <input type={type} name={field} value={formData[field]} onChange={handleChange}

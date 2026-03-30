@@ -1,0 +1,22 @@
+.add-field-group {
+  margin-bottom: 1rem;
+}
+
+.add-field-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.25rem;
+}
+
+.required-star {
+  color: #ef4444;
+}
+
+.add-field-error {
+  display: block;
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}

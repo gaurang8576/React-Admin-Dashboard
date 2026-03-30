@@ -21,6 +21,13 @@
   max-width: 400px;
 }
 
+.toolbar-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
 .tabs-container {
   display: flex;
   gap: 1rem;

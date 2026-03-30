@@ -27,3 +27,13 @@ export const updateUser = async (payload) => {
   const data = await res.json();
   return { ok: res.ok, data };
 };
+
+export const addUser = async (payload) => {
+  const res = await fetch(`${COLLEGE_API_BASE}/AddNewUser`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  return { ok: res.ok, data };
+};
